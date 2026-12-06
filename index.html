@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diskint &amp; Associates</title>
+<meta name="description" content="Diskint & Associates is an affordable and supportive housing Administrative Agent in New Jersey, providing UHAC compliance, affirmative marketing and waitlist administration.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: formal, calm, trustworthy; a public-notice register, never salesy.
+   IDEA: an official housing notice board: a project "listing" set like a posted notice.
+   PICTURE: an illustrated brick mid-rise at dusk, windows lit, one large subject.
+   COLOUR and TYPE: white ground, deep teal ink fields, one brick accent; Newsreader + Public Sans.
+   LAYOUT: full-width bands, nav to footer; listing cards in a grid that grows as projects are added. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1d21);--ink:light-dark(#14262a,#e8efee);--soft:light-dark(#4a5d61,#a9bcbd);
+--deep:light-dark(#0e3b43,#081519);--deepink:#eef5f4;--line:light-dark(#d7e1e1,#21393e);
+--card:light-dark(#f4f8f7,#10282d);--accent:light-dark(#b9502b,#e98a62);--accentbg:light-dark(#b9502b,#d9714a);
+--tbc:light-dark(#8a5a00,#f0c674);--tbcbg:light-dark(#fff6df,#2c2614)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.4vw,38px)}h3{font-size:22px;line-height:1.2}
+p{margin:0 0 1em;max-width:68ch}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.lead{font-size:19px;color:var(--soft)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:#fff;color:#000;padding:10px 14px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+/* header */
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:12px max(5vw,16px);max-width:1240px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand b{font:600 21px/1 Newsreader,Georgia,serif}.brand small{display:block;font-size:13px;color:var(--soft)}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}
+nav a{text-decoration:none;padding:10px 0;color:var(--soft)}nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:6px;background:var(--accentbg);color:#fff;font:600 16px/1 "Public Sans",sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+/* hero */
+.hero{background:var(--deep);color:var(--deepink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .lead{color:#b9d0cf}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.art{aspect-ratio:5/4;width:100%}.art svg{width:100%;height:100%;display:block}
+.notice{margin-top:28px;display:flex;gap:12px;align-items:center;font-size:15px;color:#b9d0cf}
+.member{margin:10px 0 0;font-size:15px;color:#b9d0cf;padding-left:22px}
+.notice .dot{width:10px;height:10px;border-radius:50%;background:#7fd1a8;box-shadow:0 0 0 4px rgba(127,209,168,.2);flex:none}
+/* listings */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:20px;margin-top:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--accent)}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.card .addr{color:var(--soft);margin:0}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0}
+.facts div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.facts b{display:block;font:600 22px/1.1 Newsreader,Georgia,serif}.facts span{font-size:13px;color:var(--soft)}
+details{border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+dl{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:8px 16px;margin:8px 0 0;font-size:15px}
+dt{color:var(--soft)}dd{margin:0}.elig{margin:0;padding-left:18px;display:grid;gap:6px}
+.tbc{display:inline-block;font-size:13px;font-weight:600;color:var(--tbc);background:var(--tbcbg);border:1px dashed currentColor;border-radius:4px;padding:1px 7px}
+.card .btn{align-self:flex-start;margin-top:auto}
+.empty{color:var(--soft);font-size:15px;margin-top:16px}
+/* audiences */
+.aud{background:var(--card);border-block:1px solid var(--line)}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:32px}
+.four>div{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;align-content:start}
+.four h3{padding-top:14px;border-top:2px solid var(--ink)}
+.four p,.four li{font-size:16px;color:var(--soft)}
+.four ul{padding-left:18px;margin:0}
+.four.trio{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* process */
+.steps{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;counter-reset:s}
+.steps li{counter-increment:s;padding:18px;border:1px solid var(--line);border-radius:10px;font-size:15px;color:var(--soft)}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--deep);color:var(--deepink);font:600 17px Newsreader,serif;margin-bottom:10px}
+.steps b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+/* fair housing */
+.fh{background:var(--deep);color:var(--deepink)}
+.fh .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:32px;align-items:start}
+.fh p{color:#c6dad9}.fh a{color:#fff}
+.eho{width:120px;height:auto;color:#fff}
+/* contact + footer */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.contact dl{font-size:16px}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
+footer .eho{width:64px;color:var(--ink)}
+/* apply view */
+#applyView{display:none}
+body.applying main>section:not(#applyView){display:none}body.applying #applyView{display:block}
+form{max-width:720px;display:grid;gap:22px;margin-top:24px}
+fieldset{border:1px solid var(--line);border-radius:10px;padding:18px 20px 22px;margin:0;display:grid;gap:16px}
+legend{font:600 19px Newsreader,serif;padding:0 6px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+label small,.hint{font-weight:400;color:var(--soft);font-size:14px}
+input,select,textarea{font:16px "Public Sans",sans-serif;padding:11px 12px;min-height:46px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:90px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.three{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:16px}
+.radio{display:flex;flex-wrap:wrap;gap:10px}
+.radio label{display:flex;align-items:center;gap:8px;font-weight:500;border:1.5px solid var(--line);border-radius:6px;padding:0 14px;min-height:46px;cursor:pointer}
+.radio input,.check input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--accentbg)}
+.check{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:15px}
+.check input{flex:none;margin-top:3px}
+.callout{border-left:4px solid var(--accentbg);background:var(--card);padding:14px 18px;border-radius:0 8px 8px 0;font-size:15px}
+.callout p{margin:0 0 .5em}.callout p:last-child{margin:0}
+.hp{position:absolute;left:-5000px}
+#criteria h4{margin:4px 0 8px;font:600 17px Newsreader,serif}#criteria dl{font-size:14px}#criteria{background:var(--card);border-radius:8px;padding:14px 16px}#criteria:empty{display:none}
+#result,.result{display:none;padding:18px 20px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+#result.show,.result.show{display:block}
+.back{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--soft);font-size:15px}
+@media(max-width:960px){.four.trio{grid-template-columns:minmax(0,1fr)}.four{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.hero .wrap,.contact{grid-template-columns:minmax(0,1fr)}.art{max-width:460px}.fh .wrap{grid-template-columns:minmax(0,1fr)}nav{display:none}}
+@media(max-width:600px){.four,.steps,.two,.three{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(3,minmax(0,1fr))}dl{grid-template-columns:minmax(0,1fr);gap:2px}dd{margin-bottom:8px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="eho" viewBox="0 0 120 120">
+    <path d="M60 6 6 46h12v44h84V46h12z" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/>
+    <rect x="38" y="52" width="44" height="9" fill="currentColor"/><rect x="38" y="70" width="44" height="9" fill="currentColor"/>
+    <text x="60" y="106" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11.5" fill="currentColor">EQUAL HOUSING</text>
+    <text x="60" y="119" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11.5" fill="currentColor">OPPORTUNITY</text>
+  </symbol>
+</svg>
+
+<header>
+  <div class="bar">
+    <a class="brand" href="#top" aria-label="Diskint and Associates, home">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#0e3b43"/><path d="M9 30V17l11-8 11 8v13" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><rect x="16" y="21" width="8" height="9" fill="#d9714a"/></svg>
+      <span><b>Diskint &amp; Associates</b><small>Affordable &amp; supportive housing administration</small></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#listings">Accepting applicants</a><a href="#set-aside">For developers</a><a href="#services">Services</a><a href="#process">How it works</a><a href="#fair-housing">Fair housing</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Affordable housing that does more for towns, developers and the people who call it home.</h1>
+      <p class="lead">Diskint &amp; Associates is a New Jersey Administrative Agent and affordable housing consultant. We help developers and towns turn an affordable housing obligation into an opportunity: supportive homes that count for more, strengthen the project, and give residents a real place in the community.</p>
+      <div class="acts">
+        <a class="btn" href="#listings">See homes accepting applicants</a>
+        <a class="btn ghost" href="#contact">Request a call</a>
+      </div>
+      <p class="notice"><span class="dot" aria-hidden="true"></span><span id="heroNotice">Now accepting pre-applications.</span></p>
+      <p class="member">Member, Affordable Housing Professionals of New Jersey (AHPNJ)</p>
+    </div>
+    <div class="art" role="img" aria-label="Illustration of a brick apartment building at dusk with lit windows">
+      <svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#173f47"/><stop offset="1" stop-color="#2d6b70"/></linearGradient>
+          <linearGradient id="brick" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a5482a"/><stop offset="1" stop-color="#8b3a20"/></linearGradient>
+          <linearGradient id="lit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2a8"/><stop offset="1" stop-color="#f4b860"/></linearGradient>
+          <pattern id="win" width="54" height="62" patternUnits="userSpaceOnUse" x="148" y="92"><rect x="8" y="8" width="30" height="40" rx="2" fill="#1d3a40"/><rect x="8" y="8" width="30" height="3" fill="#c87a5a"/></pattern>
+        </defs>
+        <rect width="500" height="400" rx="14" fill="url(#sky)"/>
+        <circle cx="408" cy="74" r="26" fill="#f3e6c8" opacity=".85"/>
+        <g fill="#0f3036" opacity=".9"><rect x="20" y="210" width="90" height="190"/><rect x="390" y="190" width="110" height="210"/><rect x="60" y="180" width="40" height="40"/></g>
+        <path d="M138 100h232v300H138z" fill="#5e2513" opacity=".45" transform="translate(10 6)"/>
+        <rect x="138" y="96" width="232" height="304" fill="url(#brick)"/>
+        <rect x="130" y="84" width="248" height="16" fill="#e9dccb"/><rect x="130" y="98" width="248" height="4" fill="#5e2513" opacity=".5"/>
+        <rect x="138" y="96" width="232" height="304" fill="url(#win)"/>
+        <g fill="url(#lit)"><rect x="156" y="100" width="30" height="40" rx="2"/><rect x="264" y="100" width="30" height="40" rx="2"/><rect x="210" y="162" width="30" height="40" rx="2"/><rect x="318" y="162" width="30" height="40" rx="2"/><rect x="156" y="224" width="30" height="40" rx="2"/><rect x="264" y="224" width="30" height="40" rx="2"/><rect x="318" y="286" width="30" height="40" rx="2"/></g>
+        <rect x="226" y="322" width="56" height="78" fill="#e9dccb"/><rect x="234" y="330" width="40" height="70" fill="#163a40"/><rect x="236" y="332" width="36" height="22" fill="url(#lit)" opacity=".8"/>
+        <rect x="216" y="314" width="76" height="10" fill="#e9dccb"/>
+        <g><ellipse cx="96" cy="350" rx="44" ry="50" fill="#1f5a4a"/><ellipse cx="86" cy="338" rx="26" ry="30" fill="#2c7560"/><rect x="92" y="372" width="8" height="28" fill="#3a2a20"/></g>
+        <g><ellipse cx="420" cy="356" rx="38" ry="44" fill="#1f5a4a"/><ellipse cx="410" cy="344" rx="22" ry="26" fill="#2c7560"/><rect x="416" y="378" width="8" height="22" fill="#3a2a20"/></g>
+        <rect x="0" y="392" width="500" height="8" fill="#0c2428"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="listings" aria-labelledby="listTitle">
+  <div class="wrap">
+    <h2 id="listTitle">Accepting applicants</h2>
+    <p class="lead">Submit a pre-application to join the waitlist for a home below. There is no cost to submit a pre-application. Placement on a waitlist does not guarantee housing.</p>
+    <div class="grid" id="projectGrid"></div>
+    <p class="empty" id="noProjects" hidden>No homes are accepting applicants right now. Please check back, or contact us to be notified.</p>
+  </div>
+</section>
+
+<section class="band" id="set-aside" aria-labelledby="saTitle">
+  <div class="wrap">
+    <h2 id="saTitle">Make your affordable set-aside do more</h2>
+    <p class="lead">Every inclusionary project has to set aside affordable units. We consult with developers to plan those units as supportive housing from the start, so the same homes deliver more for the town, the project and the people who live there.</p>
+    <div class="four trio">
+      <div><h3>For the town</h3><p>More from each affordable home.</p><ul><li>Supportive units can earn additional fair share credit where the rules allow</li><li>Meets a housing need towns are often asked to address</li><li>Documentation organized for crediting and monitoring</li></ul></div>
+      <div><h3>For the developer</h3><p>Leverage in approvals and financing.</p><ul><li>A set-aside plan that is more valuable to the municipality</li><li>Access to supportive housing funding sources where eligible</li><li>Administrative Agent compliance handled from marketing to recertification</li></ul></div>
+      <div><h3>For residents</h3><p>A real home in the community.</p><ul><li>Permanent, affordable homes in walkable neighborhoods</li><li>Housing designed for people who use supportive services</li><li>A fair, transparent path from waitlist to lease</li></ul></div>
+    </div>
+    <p style="margin-top:28px"><a class="btn" href="#contact">Request a call about your project</a></p>
+  </div>
+</section>
+
+<section class="band aud" id="services" aria-labelledby="svcTitle">
+  <div class="wrap">
+    <h2 id="svcTitle">Who we work with</h2>
+    <p class="lead">One team responsible for affordability compliance from first marketing notice to annual recertification, so owners, towns and providers each have a clear point of contact.</p>
+    <div class="four">
+      <div><h3>Owners and developers</h3><p>Set-aside planning and Administrative Agent services.</p><ul><li>Planning affordable set-asides as supportive housing</li><li>Affirmative Marketing Plans and outreach</li><li>Applicant intake, random selection and waitlists</li><li>Income certification and recertification</li><li>Compliance records and reporting</li></ul></div>
+      <div><h3>Municipalities</h3><p>Help meeting fair share obligations with real, occupied homes.</p><ul><li>Supportive housing and group home opportunities</li><li>Documentation to support affordable housing credit</li><li>Administrative Agent services for municipal units</li><li>Coordination with your housing liaison</li></ul></div>
+      <div><h3>Licensed providers</h3><p>Development support for new community homes.</p><ul><li>Identifying and evaluating sites</li><li>Design, permitting and licensing coordination</li><li>Working with towns on crediting and funding</li><li>Affordability compliance after occupancy</li></ul></div>
+      <div><h3>Regulatory consulting</h3><p>Practical guidance on affordable and supportive housing rules.</p><ul><li>UHAC compliance, N.J.A.C. 5:80-26</li><li>Affirmative Marketing Plan drafting and review</li><li>Fair share crediting for supportive housing</li><li>Program and policy questions from owners and towns</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="process" aria-labelledby="procTitle">
+  <div class="wrap">
+    <h2 id="procTitle">How the waitlist works</h2>
+    <p class="lead">Every applicant is treated the same way, following each property's approved Affirmative Marketing Plan and the Uniform Housing Affordability Controls.</p>
+    <ol class="steps">
+      <li><b>Pre-apply</b>Submit basic contact and household information online. If you need help or another format, say so on the form.</li>
+      <li><b>Applicant pool</b>Applications received during the marketing period enter one applicant pool.</li>
+      <li><b>Random selection</b>After the application period closes, a lottery or randomized ranking sets the order. Applicants who live or work in Housing Region 2 are contacted first.</li>
+      <li><b>Certification</b>In that order, we verify income and program eligibility from documents. We make no clinical determinations.</li>
+      <li><b>Offer</b>Certified applicants receive a Notice of Housing Opportunity. Others stay on the waitlist in their randomized order.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="band fh" id="fair-housing" aria-labelledby="fhTitle">
+  <div class="wrap">
+    <svg class="eho" viewBox="0 0 120 120" role="img" aria-label="Equal Housing Opportunity"><use href="#eho"/></svg>
+    <div>
+      <h2 id="fhTitle">Equal Housing Opportunity</h2>
+      <p>Diskint &amp; Associates follows the federal Fair Housing Act and the New Jersey Law Against Discrimination. We do not discriminate on the basis of race, creed, color, national origin, ancestry, nationality, religion, sex, pregnancy or breastfeeding, sexual orientation, gender identity or expression, marital, civil union or domestic partnership status, familial status, disability, age, source of lawful income or rent subsidy, or any other protected characteristic.</p>
+      <p>Reasonable accommodations, help completing an application, and alternative formats are available. Request them on the pre-application form.</p>
+      <p>Applicant information is confidential and is used only to administer affordable housing.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="contact" aria-labelledby="ctTitle">
+  <div class="wrap contact">
+    <div>
+      <h2 id="ctTitle">Start a conversation</h2>
+      <p class="lead">Planning an inclusionary project, working on a fair share plan, or need an Administrative Agent? Tell us a little about it and we will follow up to set up a call.</p>
+      <p class="hint" style="margin-top:20px">Looking for housing? Please submit a <a href="#apply">pre-application</a>. This form is for project inquiries only; we can't respond to applicant questions here. We contact applicants directly when they are selected for certification.</p>
+    </div>
+    <div>
+      <form id="inquiry" novalidate style="margin-top:0">
+        <div class="two">
+          <label>Name<input name="name" autocomplete="name" required></label>
+          <label>Organization<input name="organization" autocomplete="organization"></label>
+        </div>
+        <label>I am a<select name="role"><option>Developer or property owner</option><option>Municipality or town official</option><option>Licensed service provider</option><option>Other</option></select></label>
+        <div class="two">
+          <label>Email<input type="email" name="email" autocomplete="email" required></label>
+          <label>Phone <small>Optional</small><input type="tel" name="phone" autocomplete="tel"></label>
+        </div>
+        <label>Town or project location <small>Optional</small><input name="location"></label>
+        <label>How can we help?<textarea name="message" required></textarea></label>
+        <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="form_type" value="inquiry">
+        <p id="inqErr" role="alert" class="hint" style="color:var(--accent);margin:0"></p>
+        <button class="btn" type="submit" id="inqBtn">Request a call</button>
+      </form>
+      <div id="inqResult" role="status" aria-live="polite" class="result"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="applyView" aria-labelledby="apTitle">
+  <div class="wrap">
+    <a class="back" href="#listings">&larr; Back to homes accepting applicants</a>
+    <h1 id="apTitle">Pre-application</h1>
+    <p class="lead">Join the waitlist. This short form only collects what we need to contact you and confirm basic interest. We will ask for documents later, only if you are selected for certification.</p>
+    <div class="callout">
+      <p><b>How selection works.</b> Pre-applications received during the marketing period enter one applicant pool. Order is set by random selection, not by when you apply. Applicants who live or work in Essex, Morris, Union or Warren County are contacted first.</p>
+      <p>There is no fee for the pre-application. If you are selected, the full application has a fee capped by UHAC at 5% of the monthly rent. Placement on the waitlist does not guarantee housing. We will contact you if you are selected for certification.</p>
+      <p>Need a reasonable accommodation, help, or an alternative format? Check the box near the end of this form and tell us what you need. Paper applications: <span id="paperLine"></span></p>
+    </div>
+    <form id="preapp" novalidate>
+      <fieldset>
+        <legend>Property</legend>
+        <label>Which home are you applying for?<select name="property" id="propSelect" required></select></label>
+        <div id="criteria"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Contact information</legend>
+        <div class="radio" role="radiogroup" aria-label="Who is filling out this form">
+          <label><input type="radio" name="submitted_by" value="Applicant" checked> I am the applicant</label>
+          <label><input type="radio" name="submitted_by" value="On behalf of applicant"> I am helping someone apply</label>
+        </div>
+        <div class="two">
+          <label>Applicant first name<input name="first_name" autocomplete="given-name" required></label>
+          <label>Applicant last name<input name="last_name" autocomplete="family-name" required></label>
+        </div>
+        <div class="two" id="helperRow" hidden>
+          <label>Your name<input name="helper_name"></label>
+          <label>Your relationship to the applicant <small>Family member, guardian, support coordinator, etc.</small><input name="helper_relationship"></label>
+        </div>
+        <div class="two">
+          <label>Email<input type="email" name="email" autocomplete="email"></label>
+          <label>Phone<input type="tel" name="phone" autocomplete="tel"></label>
+        </div>
+        <p class="hint" style="margin:-6px 0 0">Please give an email, a phone number, or both.</p>
+        <label>Mailing address<input name="street" autocomplete="street-address"></label>
+        <div class="three">
+          <label>City<input name="city" autocomplete="address-level2"></label>
+          <label>State<input name="state" autocomplete="address-level1" value="NJ"></label>
+          <label>ZIP<input name="zip" autocomplete="postal-code" inputmode="numeric"></label>
+        </div>
+        <div class="two">
+          <label>Best way to reach you<select name="contact_method"><option>Email</option><option>Phone</option><option>Mail</option></select></label>
+<span></span>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Household</legend>
+        <div class="two">
+          <label>Number of people in the household<select name="household_size" required><option value="">Select</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5 or more</option></select></label>
+          <label>Unit size of interest<select name="unit_size"><option>No preference</option><option>1 bedroom</option><option>2 bedrooms</option></select></label>
+        </div>
+        <label>Approximate total yearly household income, before taxes <small>An estimate is fine. Income is verified only during certification.</small>
+          <select name="income_range" required><option value="">Select</option><option>Under $25,000</option><option>$25,000 to $39,999</option><option>$40,000 to $54,999</option><option>$55,000 to $69,999</option><option>$70,000 to $84,999</option><option>$85,000 or more</option><option>Prefer to discuss</option></select></label>
+        <fieldset style="border:0;padding:0">
+          <legend style="font:600 15px 'Public Sans',sans-serif;padding:0">Does anyone in the household live or work in Essex, Morris, Union or Warren County?</legend>
+          <div class="radio" style="margin-top:8px">
+            <label><input type="radio" name="region_2" value="Yes"> Yes</label>
+            <label><input type="radio" name="region_2" value="No"> No</label>
+            <label><input type="radio" name="region_2" value="Not sure"> Not sure</label>
+          </div>
+        </fieldset>
+      </fieldset>
+      <fieldset>
+        <legend>Anything else</legend>
+        <label class="check"><input type="checkbox" name="needs_assistance" value="Yes" id="assistBox"> I would like help completing the full application, or materials in an alternative format.</label>
+        <label id="assistRow" hidden>What help or format do you need?<small>For example: large print, a mailed paper copy, or help by phone. You do not need to share medical information.</small><textarea name="assistance_details" id="assistText"></textarea></label>
+        <label>How did you hear about this home? <small>Optional</small><input name="referral_source"></label>
+      </fieldset>
+      <div class="callout">
+        <p>Please do not include medical, diagnosis or other health information on this form. If you are selected, eligibility is confirmed from documents during certification.</p>
+      </div>
+      <label class="check"><input type="checkbox" name="certify" value="Yes" required> I confirm the information above is accurate to the best of my knowledge, and I understand this pre-application places me on the waitlist and does not guarantee housing.</label>
+      <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="form_type" value="preapplication">
+      <p id="formErr" role="alert" class="hint" style="color:var(--accent);margin:0"></p>
+      <button class="btn" type="submit" id="submitBtn">Submit pre-application</button>
+    </form>
+    <div id="result" role="status" aria-live="polite"></div>
+    <div style="display:flex;gap:16px;align-items:center;margin-top:32px;max-width:720px">
+      <svg class="eho" style="width:64px;flex:none" viewBox="0 0 120 120" role="img" aria-label="Equal Housing Opportunity"><use href="#eho"/></svg>
+      <p class="hint" style="margin:0">Equal Housing Opportunity. Reasonable accommodations are available; request them on this form. Your information is confidential and is used only to administer affordable housing.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band" style="padding-block:28px">
+  <div class="wrap">
+    <span>&copy; <span id="yr"></span> Diskint &amp; Associates, LLC. Administrative Agent for affordable and supportive housing in New Jersey. Member, Affordable Housing Professionals of New Jersey (AHPNJ).</span>
+    <svg class="eho" viewBox="0 0 120 120" role="img" aria-label="Equal Housing Opportunity"><use href="#eho"/></svg>
+  </div>
+</footer>
+
+<script>
+/* ===================== SITE SETTINGS: edit here ===================== */
+const SITE = {
+  /* Google Apps Script web app URL (see waitlist-apps-script.gs). Both forms post here;
+     pre-applications land on the "Waitlist" tab, project inquiries on "Inquiries". */
+  formEndpoint: "https://script.google.com/macros/s/AKfycbyNS5H0_Y9uy2nchQ-UEIYLn1WonECVEUIGR9qXPs8DRYA44IB50qFIWaAKyxFI6fXw/exec",
+  /* Applicant contact required by UHAC N.J.A.C. 5:80-26.16(d)13-14. Use a dedicated alias and voicemail line.
+     Shown only on project listings and the pre-application page, limited to paper applications and accommodations. */
+  applicantEmail: "applications@diskint.com",
+  applicantPhone: null,   /* e.g. a Google Voice number with voicemail */
+  paperHours: "Monday to Friday, 10 AM to 4 PM, by request",
+  /* Contact details shown on the page. null shows "To be confirmed". */
+  /* Projects. Add another object to list another property. */
+  projects: [{
+    id: "max-on-morris",
+    name: "Max on Morris",          /* building name, as on maxonmorris.com */
+    address: "175 Morris St., Morristown, NJ 07960",
+    type: "Supportive Housing",
+    accepting: true,
+    /* THE APPLY LINK: "#apply" opens the pre-application form on this site.
+       When AffordNJ is live, replace with the AffordNJ listing URL. That is the only change needed. */
+    applyUrl: "#apply",
+    units: 14, beds1: 4, beds2: 10,
+    details: [
+      ["Housing type", "Permanent supportive housing, affordable rental"],
+      ["Building", "Max on Morris (maxonmorris.com)"],
+      ["Units", "14 affordable units: 4 one-bedroom and 10 two-bedroom"],
+      ["Square footage", null],
+      ["Rents", null],
+      ["Income levels", null],   /* how many units are very low / low / moderate, from the deed restriction */
+      ["Maximum income", [
+        "2026 Region 2 limits (NJHMFA, effective June 15, 2026), by household size and the income level of the unit:",
+        "1 person: very low (30%) $28,950; low (50%) $48,250; moderate (80%) $77,200",
+        "2 people: very low $33,090; low $55,150; moderate $88,240",
+        "3 people: very low $37,230; low $62,050; moderate $99,280",
+        "Limits are updated each year. Your household must be at or below the limit for the unit you are offered."
+      ]],
+      ["Accessibility features", null],
+      ["Program eligibility", [
+        "At least one household member is eligible for NJ Division of Developmental Disabilities (DDD) services, or documents a comparable level of need.",
+        "DDD eligibility (N.J.A.C. 10:46-1.3 and 2.1) requires a developmental disability: a severe, chronic disability that is caused by a mental or physical impairment (or both), began before age 22, is likely to continue indefinitely, results in substantial functional limitations in three or more of these areas (self-care, receptive and expressive language, learning, mobility, self-direction, capacity for independent living, economic self-sufficiency), and calls for individually planned services of lifelong or extended duration.",
+        "DDD services also require New Jersey residency (N.J.A.C. 10:46-2.2), age 21 or older for services other than transition planning, and obtaining and keeping Medicaid eligibility.",
+        "Please do not send medical records with a pre-application. Eligibility is confirmed from documents, such as a DDD eligibility letter, only during certification."
+      ]],
+      ["Not yet DDD-eligible?", [
+        "DDD decides eligibility, not Diskint & Associates. Anyone 18 or older (or a guardian or representative) can apply at nj.gov/humanservices/ddd, under Apply for Services.",
+        "Questions about applying: DDD Intake, 800-832-9173 (press 2, then your county)."
+      ]],
+      ["Income eligibility", "Household income at or below the UHAC limits for the unit. Verified at certification."],
+      ["Selection", "Random selection (lottery or randomized ranking) after the application period. Applicants who live or work in Housing Region 2 (Essex, Morris, Union, Warren) are contacted first."],
+      ["Application period", null],
+      ["Random selection date", null],
+      ["Expected lease-up", null],
+      ["Application fee", "No fee for the pre-application. Applicants selected for certification pay a full-application fee to the Administrative Agent, which UHAC caps at 5% of the unit's monthly rent, including any credit check (N.J.A.C. 5:80-26.13(c)1)."],
+      ["Where to apply", "Online pre-application on this page. Paper applications are available on request. Listed on the NJ Housing Resource Center (njhrc.gov)."],
+      ["Paper applications and accommodations", "@contact"]
+    ]
+  }]
+};
+/* ==================================================================== */
+{
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+  const contactText = () => {
+    const parts = [SITE.applicantEmail && "Email " + SITE.applicantEmail, SITE.applicantPhone && "Phone " + SITE.applicantPhone + " (voicemail)", SITE.paperHours && "Paper applications: " + SITE.paperHours].filter(Boolean);
+    return parts.length ? parts.join(". ") + ". For paper applications and accommodation requests only; we cannot respond to other applicant questions." : null;
+  };
+  const val0 = v => v == null || v === "" ? '<span class="tbc">To be confirmed</span>' : Array.isArray(v) ? "<ul class=\"elig\">" + v.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul>" : esc(v);
+  const val = v => val0(v === "@contact" ? contactText() : v);
+  const open = SITE.projects.filter(p => p.accepting);
+  const grid = document.getElementById("projectGrid");
+  grid.innerHTML = open.map(p => `
+    <article class="card" aria-labelledby="p-${esc(p.id)}">
+      <span class="status">Accepting applicants</span>
+      <h3 id="p-${esc(p.id)}">${esc(p.name)}</h3>
+      <p class="addr">${esc(p.address)}<br>${esc(p.type)}</p>
+      <div class="facts"><div><b>${esc(p.units)}</b><span>units</span></div><div><b>${esc(p.beds1)}</b><span>one-bedroom</span></div><div><b>${esc(p.beds2)}</b><span>two-bedroom</span></div></div>
+      <details><summary>Full listing details</summary><dl>${p.details.map(([k,v]) => `<dt>${esc(k)}</dt><dd>${val(v)}</dd>`).join("")}</dl></details>
+      <a class="btn" href="${esc(p.applyUrl)}" ${p.applyUrl.startsWith("#") ? "" : 'target="_blank" rel="noopener"'} data-pid="${esc(p.id)}">Apply</a>
+    </article>`).join("");
+  document.getElementById("noProjects").hidden = open.length > 0;
+  document.getElementById("heroNotice").textContent = open.length
+    ? "Now accepting pre-applications: " + open.map(p => p.name + ", " + p.address.split(",")[1].trim()).join("; ") + "."
+    : "No homes are accepting applicants right now.";
+
+  const sel = document.getElementById("propSelect");
+  sel.innerHTML = open.map(p => `<option value="${esc(p.name + " – " + p.address)}" data-pid="${esc(p.id)}">${esc(p.name)}, ${esc(p.address)}</option>`).join("");
+  const CRIT = ["Paper applications and accommodations", "Housing type", "Units", "Program eligibility", "Income eligibility", "Income levels", "Maximum income", "Application fee", "Selection", "Not yet DDD-eligible?"];
+  const showCriteria = () => {
+    const o = sel.selectedOptions[0], p = o && open.find(x => x.id === o.dataset.pid);
+    document.getElementById("criteria").innerHTML = p ? `<h4>Selection criteria for ${esc(p.name)}</h4><dl>${p.details.filter(([k]) => CRIT.includes(k)).map(([k,v]) => `<dt>${esc(k)}</dt><dd>${val(v)}</dd>`).join("")}</dl>` : "";
+  };
+  sel.addEventListener("change", showCriteria); showCriteria();
+  grid.addEventListener("click", e => {
+    const a = e.target.closest("a[data-pid]");
+    if (a && a.getAttribute("href") === "#apply") { const o = sel.querySelector(`[data-pid="${a.dataset.pid}"]`); if (o) { o.selected = true; showCriteria(); } }
+  });
+
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  document.getElementById("paperLine").innerHTML = val("@contact");
+  const route = () => {
+    const on = location.hash === "#apply";
+    document.body.classList.toggle("applying", on);
+    if (on) window.scrollTo(0, 0);
+  };
+  window.addEventListener("hashchange", route); route();
+
+  const form = document.getElementById("preapp"), err = document.getElementById("formErr"), res = document.getElementById("result"), btn = document.getElementById("submitBtn");
+  form.addEventListener("change", e => {
+    if (e.target.name === "submitted_by") document.getElementById("helperRow").hidden = e.target.value === "Applicant";
+    if (e.target.id === "assistBox") { document.getElementById("assistRow").hidden = !e.target.checked; if (e.target.checked) document.getElementById("assistText").focus(); }
+  });
+  form.addEventListener("submit", async e => {
+    e.preventDefault(); err.textContent = "";
+    const f = form.elements;
+    const missing = [];
+    if (!f.first_name.value.trim() || !f.last_name.value.trim()) missing.push("the applicant's name");
+    if (!f.email.value.trim() && !f.phone.value.trim()) missing.push("an email or phone number");
+    if (f.email.value.trim() && !f.email.checkValidity()) missing.push("a valid email");
+    if (!f.household_size.value) missing.push("household size");
+    if (!f.income_range.value) missing.push("approximate income");
+    if (f.needs_assistance.checked && !f.assistance_details.value.trim()) missing.push("what help or format you need");
+    if (!f.certify.checked) missing.push("the confirmation checkbox");
+    if (missing.length) { err.textContent = "Please add " + missing.join(", ") + "."; return; }
+    const show = html => { res.innerHTML = html; res.classList.add("show"); res.scrollIntoView({block: "center"}); };
+    if (SITE.formEndpoint.startsWith("PASTE")) {
+      show("<h3>Preview only</h3><p>This form is not connected yet, so nothing was sent. Once the form service is set up, submissions will be delivered to Diskint &amp; Associates.</p>");
+      return;
+    }
+    btn.disabled = true; btn.textContent = "Sending…";
+    try {
+      const r = await fetch(SITE.formEndpoint, {method: "POST", body: new FormData(form)});
+      if (!r.ok) throw new Error(r.status);
+      let out = {}; try { out = await r.json(); } catch (x) {}
+      if (out.ok === false) throw new Error("save");
+      form.hidden = true;
+      show("<h3>Thank you. Your pre-application was received.</h3>" + (out.id ? "<p>Your confirmation number is <b>" + esc(out.id) + "</b>. Please keep it for your records.</p>" : "") + "<p>We will contact you using the information you provided. Placement on the waitlist does not guarantee housing. Please keep your contact information current with us.</p>");
+    } catch (x) {
+      err.textContent = "Your pre-application could not be sent. Please try again, or contact us directly.";
+    } finally { btn.disabled = false; btn.textContent = "Submit pre-application"; }
+  });
+  const inq = document.getElementById("inquiry"), ierr = document.getElementById("inqErr"), ires = document.getElementById("inqResult"), ibtn = document.getElementById("inqBtn");
+  inq.addEventListener("submit", async e => {
+    e.preventDefault(); ierr.textContent = "";
+    const f = inq.elements, miss = [];
+    if (!f.name.value.trim()) miss.push("your name");
+    if (!f.email.value.trim() || !f.email.checkValidity()) miss.push("a valid email");
+    if (!f.message.value.trim()) miss.push("a short message");
+    if (miss.length) { ierr.textContent = "Please add " + miss.join(", ") + "."; return; }
+    const show = html => { ires.innerHTML = html; ires.classList.add("show"); };
+    const url = SITE.formEndpoint;
+    if (url.startsWith("PASTE")) { show("<h3>Preview only</h3><p>This form is not connected yet, so nothing was sent.</p>"); return; }
+    ibtn.disabled = true; ibtn.textContent = "Sending…";
+    try {
+      const r = await fetch(url, {method: "POST", body: new FormData(inq)});
+      if (!r.ok) throw new Error(r.status);
+      let out = {}; try { out = await r.json(); } catch (x) {}
+      if (out.ok === false) throw new Error("save");
+      inq.hidden = true;
+      show("<h3>Thank you.</h3><p>We received your message and will be in touch to set up a call.</p>");
+    } catch (x) { ierr.textContent = "Your message could not be sent. Please try again, or email us directly."; }
+    finally { ibtn.disabled = false; ibtn.textContent = "Request a call"; }
+  });
+}
+</script>
+</body>
+</html>
