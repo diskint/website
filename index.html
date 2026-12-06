@@ -3,8 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Diskint &amp; Associates</title>
-<meta name="description" content="Diskint & Associates is an affordable and supportive housing Administrative Agent in New Jersey, providing UHAC compliance, affirmative marketing and waitlist administration.">
+<title>Diskint &amp; Associates | NJ Administrative Agent and Affordable Housing Consultant</title>
+<meta name="description" content="Diskint &amp; Associates is a New Jersey Administrative Agent and affordable housing consultant. We help towns and developers plan affordable, special needs and supportive housing that does more, then handle UHAC compliance.">
+<link rel="canonical" href="https://www.diskint.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Diskint &amp; Associates">
+<meta property="og:title" content="Diskint &amp; Associates | NJ Administrative Agent and Affordable Housing Consultant">
+<meta property="og:description" content="We help New Jersey towns and developers plan affordable, special needs and supportive housing that does more, then handle the compliance.">
+<meta property="og:url" content="https://www.diskint.com/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Diskint & Associates","alternateName":"D&A","url":"https://www.diskint.com/","description":"New Jersey Administrative Agent and affordable housing consultant for municipalities and developers: affordable, special needs and supportive housing planning, UHAC compliance, affirmative marketing and waitlist administration.","areaServed":{"@type":"State","name":"New Jersey"},"knowsAbout":["Affordable housing administration","Administrative Agent services","UHAC compliance","Affirmative marketing","Special needs housing development","Supportive housing development","Fair share housing plans","Fourth Round affordable housing compliance"],"memberOf":{"@type":"Organization","name":"Affordable Housing Professionals of New Jersey"}}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -237,6 +246,10 @@ textarea{min-height:90px}
         </div>
         <label>Town or project location <small>Optional</small><input name="location"></label>
         <label>How can we help?<textarea name="message" required></textarea></label>
+        <div class="two">
+          <label>How did you hear about us? <small>Optional</small><select name="heard"><option value="">Select</option><option>Referral from a colleague</option><option>AHPNJ</option><option>LinkedIn</option><option>Web search</option><option>Other</option></select></label>
+          <label>Who referred you? <small>Optional</small><input name="heard_detail"></label>
+        </div>
         <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
         <input type="hidden" name="form_type" value="inquiry">
         <p id="inqErr" role="alert" class="hint" style="color:var(--accent);margin:0"></p>
@@ -495,7 +508,10 @@ const SITE = {
     if (url.startsWith("PASTE")) { show("<h3>Preview only</h3><p>This form is not connected yet, so nothing was sent.</p>"); return; }
     ibtn.disabled = true; ibtn.textContent = "Sending…";
     try {
-      const r = await fetch(url, {method: "POST", body: new FormData(inq)});
+      const fd = new FormData(inq), heard = [fd.get("heard"), fd.get("heard_detail")].filter(v => v && v.trim()).join(": ");
+      fd.delete("heard"); fd.delete("heard_detail");
+      if (heard) fd.set("message", fd.get("message") + "\n\n[How they heard about us: " + heard + "]");
+      const r = await fetch(url, {method: "POST", body: fd});
       if (!r.ok) throw new Error(r.status);
       let out = {}; try { out = await r.json(); } catch (x) {}
       if (out.ok === false) throw new Error("save");
